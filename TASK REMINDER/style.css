@@ -1,0 +1,197 @@
+/* reset default margin and padding for all elements */
+*{
+    margin: 0;                                    /* reset default margin */
+    padding: 0;                                   /* reset default padding */
+    box-sizing: border-box;                       /* include padding and border in element's total width and height */
+}
+
+/* full height and width for html and body */
+html,body{
+    height: 100%;                     /* full height of the viewport */
+    width: 100%;                      /* full width of the viewport */
+}
+
+/* CSS Variables */
+:root{
+    /* Primary Colors */
+    --primary-bg-color: #101a30;                     
+    --seconday-bg-color: #203048 ;
+    --box-bg-color: #F59E0B;
+    --primary-text-color: #eaeaf2;
+    --border-tasks-color :#5f62de;
+
+    /* padding variables */
+    --navbar-padding: 15px 30px;
+    --section-padding: 15px 30px;
+    --padding-sm: 5px;
+    --padding-md: 10px;
+    --padding-lg: 15px;
+    --padding-xl: 20px;
+    --padding-xxl: 30px;
+
+    /* border-radius */
+    --border-radius-sm: 5px;
+    --border-radius-md: 10px;
+    --border-radius-lg: 15px;
+    --border-radius-xl: 20px;
+    --border-radius-xxl:30px;
+
+
+}
+
+/* body styles */
+body{
+    background-color: var(--primary-bg-color);                    /* primary background color */
+    color: var( --primary-text-color);                            /* primary text color */
+}
+
+/* main container */
+main{
+    height: 100%;                                                 /* full height of the viewport */
+    display: flex;                                                /* flex container for nav and section */
+    flex-direction: column;                                       /* stack nav and section vertically */
+}
+
+/* nav section */
+nav{
+    padding :var( --navbar-padding);                              /* padding for the navbar */
+    display:flex;                                                 /* flex container for nav items */
+    justify-content: space-between;                               /* space between nav items */
+    align-items: center;                                          /* vertically center align nav items */
+    position:sticky;                                              /* sticky position for navbar */
+    top:0;                                                        /* stick to the top of the viewport */
+    background-color: var(--primary-bg-color);                    /* navbar background color */
+}
+
+/* nav section button(add new task) */
+nav button{
+    background-color: var(--border-tasks-color);                  /* button background color */
+    border: none;                                                 /* no border */
+    outline:none;                                                 /* no outline */
+    color: var(--primary-text-color);                             /* button text color */
+    padding: var(--padding-md) var(--padding-lg);                 /* button padding */
+    cursor: pointer;                                              /* pointer cursor on hover */
+    border-radius: var(--border-radius-md);                       /* rounded corners for button */
+    
+}
+
+/* main section */
+section{
+    padding: var(--section-padding);                              /* padding for the main section */
+    display: flex;                                                /* flex container for task columns */
+    flex-grow: 1;                                                 /* take all available space in the main area*/    
+    justify-content: space-between;                               /* space between the task columns */
+    gap: var(--padding-xxl);                                      /* gap between task columns */
+}
+
+/* task column styles */
+section .task-column{
+    background-color: var(--seconday-bg-color);                   /* background color for task columns */
+    width:100%;                                                   /* each column takes equal width */
+    flex-grow: 1;                                                 /* columns grow equally to fill space */
+    padding: var(--padding-lg);                                   /* padding inside each task column */
+    border-style: solid;                                          /* solid border for task columns */
+    border-width: 3px;                                            /* border width */
+    border-color: var(--border-tasks-color);                      /* border color */
+    border-radius: var(--border-radius-xl);                       /* rounded corners for task columns */
+    display: flex;                                                /* flex container for tasks inside column */
+    flex-direction: column;                                       /* stack tasks vertically */
+    gap: var(--padding-xxl);                                      /* gap between tasks */
+}
+
+/* task column heading and task styles */
+section .task-column .heading{                          
+    width : 100%;                                       /* full width of the column */
+    display:flex;                                       /* flex container for heading */
+    justify-content: space-between;                     /* space between title and task count */
+    align-items: center;                                /* vertically center align items */
+    text-transform: uppercase;                          /* uppercase text for heading */
+}
+
+/* individual task styles */
+section .task-column .task{
+    padding: var(--padding-md);                         /* padding inside each task */                       
+    gap: var(--padding-sm);                             /* gap between title and description */
+    background-color: var(--border-tasks-color);        /* task background color */
+    border-radius: var(--border-radius-md);             /* rounded corners for tasks */
+    display: flex;                                      /* flex container for task content */
+    flex-direction: column;                             /* stack title, description, and button vertically */
+    cursor:grab;                                        /* grab cursor to indicate draggable */
+    transition: all 0.7s cubic-bezier(0.19,1, 0.22, 1); /* smooth transition for hover effects */
+}
+
+/* hover effect for task */
+section .task-column.hover-over{
+    border: 2px dashed var(--primary-text-color);      /* dashed border to indicate drop target */
+    scale: 1.05;                                       /* slightly enlarge the column on hover */
+}
+
+/* task hover effect */
+section .task-column .task button{
+    align-self: flex-end;                              /* align delete button to the right */
+    padding : var(--padding-sm) var(--padding-md);     /* padding for delete button */
+    background-color: var(--box-bg-color);             /* delete button background color */
+    border-radius: var(--border-radius-md);            /* rounded corners for delete button */
+    border:none;                                       /* no border */
+    outline:none;                                      /* no outline */
+    cursor:pointer;                                    /* pointer cursor on hover */
+}
+
+/* modal styles */
+.modal{
+    position:fixed;                                    /* fixed position to cover the entire viewport */
+    height:100vh;                                      /* full viewport height */ 
+    width:100vw;                                       /* full viewport width */
+    top:0;                                             /* start from top */
+    left:0;                                            /* start from left */
+    display:none;                                      /* hidden by default */
+    justify-content: center;                           /* center modal horizontally */
+    align-items: center;                               /* center modal vertically */
+}
+
+/* modal active */
+.modal.active{
+    display:flex;                                      /* show modal */
+}
+
+/* background of modal */
+.modal .bg{
+    position: absolute;                               /* to cover the entire modal area */
+    height:100%;                                      /* cover the entire height modal */
+    width:100%;                                       /* cover the entire width modal */
+    background-color: rgba(6, 2, 24, 0.605);        /* semi-transparent dark overlay */
+    z-index: 5;                                       /* to be behind the center modal */
+    backdrop-filter: blur(5px);                       /* blur effect */
+}
+
+/* modal center */
+.modal .center{                    
+    background-color: var(--border-tasks-color);     /* modal box background color */
+    padding: var(--padding-xxl);                     /* padding inside the modal box */
+    border-radius: var(--border-radius-lg);          /* rounded corners for delete button */
+    display: flex;                                   /* flex container for modal */
+    flex-direction: column;                          /* place it vertically */
+    gap: var(--padding-md);                          /* gap between title and description */     
+    z-index: 10;                                     /* behind the center */             
+}
+
+/* input text area  select */
+.modal .center input, .modal .center textarea, .modal .center select {        
+    background-color: var(--primary-bg-color);       
+    border:none;
+    outline:none;
+    padding: var(--padding-md);
+    color: var(--primary-text-color);
+    border-radius: var(--border-radius-sm);
+}
+.modal .center button{
+    background-color: var(--box-bg-color);
+    border:none;
+    outline:none;
+    padding: var(--padding-md) var(--padding-lg);
+    color: var(--primary-text-color);
+    border-radius: var(--border-radius-md);
+    cursor:pointer;
+    width: fit-content;
+    align-self: center;
+}

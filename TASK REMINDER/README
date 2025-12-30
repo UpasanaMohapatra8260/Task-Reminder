@@ -1,0 +1,155 @@
+Task Reminder – Drag & Drop Task Manager
+
+Task Reminder is a simple and interactive task management web application built using HTML, CSS, and Vanilla JavaScript.
+It helps users organize their tasks into three categories — To Do, In Progress, and Done — using an intuitive drag-and-drop interface.
+All tasks are automatically saved in the browser using localStorage, so your data is not lost on page refresh.
+
+This project is lightweight, responsive, and designed without any external frameworks.
+
+Features -->
+
+    #Drag and drop tasks between columns
+
+  #Add new tasks with a title and description
+
+    #Delete tasks when they are no longer needed
+
+    #Automatic saving using localStorage
+
+    #Live task count for each column
+
+    #Clean and modern dark-themed user interface
+
+    #Fully responsive layout for mobile and desktop
+
+    #Built using pure Vanilla JavaScript
+
+*How the Application Works !
+
+Adding a Task-->
+
+    Click the Add New Task button in the navigation bar
+
+    Enter a task title and an optional description
+
+    Click Add Task
+
+    The task is added to the To Do column
+
+Moving Tasks-->
+
+    Click and hold a task card
+
+    Drag it to another column
+
+    Release the mouse to drop the task
+
+    The task state updates automatically
+
+Deleting a Task-->
+
+    Click the Delete button on a task
+
+    Confirm deletion
+
+    The task is removed and task counts update instantly
+
+Installation and Setup-->
+
+    No build process or dependencies are required.
+
+    git clone https://github.com/yourusername/task-reminder.git
+    cd task-reminder
+
+Open index.html directly in your browser
+or use Live Server in VS Code.
+
+Project Structure-->
+task-reminder/
+│
+├── index.html      Main HTML layout
+├── style.css       Styling and animations
+├── script.js       Application logic
+└── README.md       Project documentation
+
+Technologies Used-->
+
+    HTML5 for structure and layout
+
+    CSS3 for styling, animations, and responsiveness
+
+    JavaScript (ES6) for logic and interactivity
+
+    localStorage API for data persistence
+
+Core JavaScript Logic-->
+
+    addTask(title, description, column)---->
+
+        Creates a task card dynamically
+
+        Adds drag and delete functionality
+
+        Appends the task to the selected column
+
+    updateTaskcount()---->
+
+        Counts tasks in each column
+
+        Updates the UI counters
+
+        Syncs task data with localStorage
+
+    allowDrop(column)----->
+
+        Enables drag-and-drop support for columns
+
+        Handles drag enter, leave, over, and drop events
+
+        Updates task state after drop
+
+Data Persistence-->
+
+    All tasks are stored in the browser using localStorage in JSON format.
+
+Example structure:->
+
+{
+  "todo": [
+    {
+      "title": "Complete project",
+      "description": "Finish the task reminder app"
+    }
+  ],
+  "progress": [],
+  "done": []
+}
+
+Customization--->
+
+    You can easily customize the application by modifying CSS variables in style.css. -->
+
+     <!-- :root {
+        --primary-bg-color: #101a30;
+        --secondary-bg-color: #203048;
+        --border-tasks-color: #5f62de;
+        --box-bg-color: #F59E0B;
+        --primary-text-color: #eaeaf2;
+    }
+ -->
+
+You can also adjust spacing, border radius, and animations using the existing CSS variables.
+
+Future Improvements---->
+
+    Edit tasks after creation
+
+    Task priorities and due dates
+
+    Light and dark theme toggle
+
+    Reordering tasks within the same column
+
+Author------------------------------------------------------------------------------------------
+
+Upasana Mohapatra
